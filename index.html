@@ -3,77 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Systematica | بيت أذكى.. حياة أسهل</title>
+<title>Systematica</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#04142c;color:#eef4ff;font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
-header,section,footer{max-width:960px;margin:auto;padding:24px 16px}
-nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-a{color:#7cc4ff;text-decoration:none}
-h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.3;margin:48px 0 8px}
-.btn{display:inline-block;background:#2f8cff;color:#fff;border:0;border-radius:12px;padding:12px 22px;font:inherit;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{display:block;background:#0b2247;border-radius:16px;padding:18px;cursor:pointer}
-.card h3{margin:0}
-input[type=text]{font:inherit;padding:10px;border-radius:10px;border:0;min-width:0}
-#open{position:fixed;bottom:16px;left:16px}
-#chat{position:fixed;bottom:76px;left:16px;width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:#0b2247;border:1px solid #2f8cff;border-radius:16px;display:flex;flex-direction:column;padding:12px;gap:8px}
-#chat[hidden]{display:none}
-#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
-.msg{background:#153566;border-radius:12px;padding:8px 12px;max-width:85%;white-space:pre-wrap;align-self:flex-end}
-.me{background:#2f8cff;align-self:flex-start}
-form{display:flex;gap:8px}form input{flex:1}
+body{margin:0;background:#04142c;color:#eef4ff;font-family:Cairo,Tahoma,sans-serif;line-height:1.6;padding-bottom:90px}
+main,header{max-width:1000px;margin:auto;padding:16px}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header strong{margin-inline-end:auto}
+a{color:#7cc4ff;text-decoration:none}section{padding:28px 0;overflow-x:clip}h1,h2{line-height:1.35;text-align:center}
+.btn{background:#2f8cff;color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid #2f8cff}
+.muted{opacity:.7;font-size:.9rem;text-align:center}
+#stage{position:relative;width:min(300px,80vw);height:420px;margin:auto;perspective:900px;border:10px solid #5b3a22;border-radius:8px 8px 0 0;background:radial-gradient(#ffe9b0,#c98b3c);display:grid;place-items:center;color:#2a1600;font-size:1.4rem;font-weight:bold}
+#door{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#8a5a34 0 22px,#80512e 22px 44px);transform-origin:right;transition:transform 1.2s;display:grid;place-items:center}
+.open #door{transform:rotateY(105deg);pointer-events:none}
+#pad{width:110px;height:200px;background:#0c1116;border-radius:40px;border:2px solid #456;display:grid;place-items:center}
+#finger{width:80px;height:80px;border-radius:50%;border:3px solid #38d5ff;background:conic-gradient(#38d5ff var(--p,0%),#0c1116 0);font-size:2.4rem;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0}
+#finger span{display:grid;place-items:center;margin:5px;height:64px;border-radius:50%;background:#0c1116}
+svg{width:100%;height:auto;display:block}
+.room{cursor:pointer}.room rect{fill:#0f2c58;stroke:#4a78b8;stroke-width:3;transition:fill .2s}
+.room:hover rect,.room:focus rect{fill:#1b447f}.room.on rect{fill:#e9b84f}.room.on text{fill:#1d1400}
+.room text{fill:#eef4ff;text-anchor:middle;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#0b2247;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}.card ul{margin:0;padding-inline-start:20px}
+.card img{width:100%;height:300px;object-fit:contain;border-radius:12px;background:#06306b}
+.card label{margin-top:auto;cursor:pointer}
+#real{max-width:320px;width:100%;border-radius:16px;display:block;margin:auto}
+#bar{text-align:center}input[type=text]{font:inherit;padding:10px;border-radius:10px;border:0;min-width:0}
+#open{position:fixed;bottom:16px;inset-inline-end:16px}
+#chat{position:fixed;bottom:74px;inset-inline-end:16px;width:min(360px,calc(100vw - 32px));height:min(460px,70vh);background:#0b2247;border:1px solid #2f8cff;border-radius:16px;display:flex;flex-direction:column;padding:12px;gap:8px}
+#chat[hidden]{display:none}#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{background:#153566;border-radius:12px;padding:8px 12px;max-width:85%;white-space:pre-wrap;align-self:flex-start}
+.me{background:#2f8cff;align-self:flex-end}form{display:flex;gap:8px}form input{flex:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <nav><strong id="name"></strong><span><a href="#devices">الأجهزة</a> · <a href="#office">للشركات</a> · <a class="wa">واتساب</a></span></nav>
-  <h1 id="hero"></h1><p id="intro"></p><a class="btn" href="#devices">اختار أجهزتك</a>
-</header>
-<section id="devices">
-  <h2>محتاج إيه في بيتك؟</h2><p>علّم على اللي عايزه وهنجهّز لك الرسالة.</p>
-  <div class="grid" id="list"></div>
-  <p><input type="text" id="area" placeholder="إنت في أنهي منطقة؟"> <button class="btn" id="order">ابعت على الواتساب</button></p>
+<header><strong>Systematica</strong><a href="#villa" data-t="navVilla"></a><a href="#locks" data-t="navLocks"></a><button class="btn ghost" id="lang" data-t="lang"></button></header>
+<main>
+<section>
+  <h1 data-t="hero"></h1>
+  <div id="stage"><div data-t="opened"></div>
+    <div id="door"><div id="pad"><button id="finger"><span>👆</span></button></div></div>
+  </div>
+  <p class="muted"><b data-t="press"></b><br><span data-t="sim"></span><br><a href="#villa" data-t="skip"></a></p>
 </section>
-<section id="office"><h2>للشركات والمكاتب</h2><p id="officeText"></p><a class="wa btn">ابعت طلب مكتبك</a></section>
-<footer><span id="tag"></span></footer>
 
-<button class="btn" id="open">اسألنا 💬</button>
+<section id="villa">
+  <h2 data-t="villaTitle"></h2><p class="muted" data-t="villaHint"></p>
+  <svg id="house" viewBox="0 0 800 520"></svg>
+  <div id="suggest" class="grid" aria-live="polite"></div>
+</section>
+
+<section id="locks"><h2 data-t="locksTitle"></h2><div class="grid" id="cards"></div></section>
+<section><img id="real" src="door.jpg" alt=""><p class="muted" data-t="real"></p></section>
+
+<section id="bar">
+  <p><span data-t="selected"></span>: <b id="count">0</b></p>
+  <input type="text" id="area"> <button class="btn" id="order" data-t="order"></button>
+</section>
+</main>
+
+<button class="btn" id="open" data-t="chat"></button>
 <div id="chat" hidden>
   <div id="log" aria-live="polite"></div>
-  <form id="form"><input type="text" id="q" maxlength="500" placeholder="اكتب سؤالك" required><button class="btn">ابعت</button></form>
+  <form id="form"><input type="text" id="q" maxlength="500" required><button class="btn" data-t="send"></button></form>
 </div>
 
 <script type="module">
-import { site } from "./content.js";
+import { ui, systems, rooms, locks, whatsapp } from "./content.js";
 const $ = (id) => document.getElementById(id);
-for (const [id, key] of [["name","name"],["hero","hero"],["intro","intro"],["officeText","office"],["tag","tagline"]])
-  $(id).textContent = site[key];
-const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-document.querySelectorAll(".wa").forEach((a) => (a.href = wa("السلام عليكم، عايز أسأل")));
-for (const d of site.devices) {
-  const card = document.createElement("label");
-  card.className = "card";
-  card.innerHTML = `<input type="checkbox" value="${d.name}"><h3>${d.name}</h3><p>${d.desc}</p>`;
-  $("list").append(card);
+let L = 0, room = "entrance";
+try { L = localStorage.getItem("lang") === "en" ? 1 : 0; } catch {}
+const t = (k) => ui[k][L];
+const picked = new Map(); // id -> [ar, en]
+
+function check(id, names) {
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = picked.has(id);
+  box.onchange = () => {
+    box.checked ? picked.set(id, names) : picked.delete(id);
+    $("count").textContent = picked.size;
+  };
+  label.append(box, " " + t("add"));
+  return label;
 }
+
+function drawHouse() {
+  const box = { master: [100,130,240,150], kids: [340,130,200,150], bath: [540,130,160,150],
+    living: [100,280,260,170], kitchen: [360,280,200,170], entrance: [560,280,140,170], garden: [710,280,85,170] };
+  let svg = '<polygon points="70,130 400,15 730,130" fill="#a5482f"/><rect x="0" y="450" width="800" height="70" fill="#1f5c3a"/>';
+  for (const r of rooms) {
+    const [x,y,w,h] = box[r.id], small = w < 100;
+    svg += `<g class="room${r.id === room ? " on" : ""}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.name[L]}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <text x="${x+w/2}" y="${y+h/2}" style="font-size:44px">${r.icon}</text>
+      ${small ? "" : `<text x="${x+w/2}" y="${y+h-20}">${r.name[L]}</text>`}</g>`;
+  }
+  $("house").innerHTML = svg;
+  for (const g of $("house").querySelectorAll(".room")) {
+    const pick = () => { room = g.dataset.id; drawHouse(); drawSuggest(); };
+    g.onclick = pick;
+    g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+  }
+}
+
+function drawSuggest() {
+  const r = rooms.find((x) => x.id === room);
+  $("suggest").innerHTML = "";
+  for (const key of r.use) {
+    const s = systems[key];
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<small>${r.name[L]}</small><h3>${s.icon} ${s.name[L]}</h3><p>${s.desc[L]}</p>${s.confirm ? `<small class="muted">${t("ask")}</small>` : ""}`;
+    card.append(check(`${r.id}-${key}`, [`${s.name[0]} (${r.name[0]})`, `${s.name[1]} (${r.name[1]})`]));
+    $("suggest").append(card);
+  }
+}
+
+function drawLocks() {
+  $("cards").innerHTML = "";
+  for (const l of locks) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<img src="${l.img}" alt="${l.name}" loading="lazy"><h3>${l.name}</h3>
+      <ul>${[...l.features, ...l.notes].map((f) => `<li>${f[L]}</li>`).join("")}</ul>
+      <b>${t("warranty")}: ${l.years} ${L ? "years" : "سنوات"}</b>`;
+    card.append(check(l.id, [l.name, l.name]));
+    $("cards").append(card);
+  }
+}
+
+function render() {
+  document.documentElement.dir = t("dir");
+  document.documentElement.lang = L ? "en" : "ar";
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  $("area").placeholder = t("area");
+  $("q").placeholder = t("type");
+  drawHouse(); drawSuggest(); drawLocks();
+}
+$("lang").onclick = () => { L = 1 - L; try { localStorage.setItem("lang", L ? "en" : "ar"); } catch {} render(); };
+render();
+
+// البصمة (محاكاة)
+const finger = $("finger");
+let timer, start;
+const stop = () => { clearInterval(timer); timer = null; finger.style.setProperty("--p", "0%"); };
+const begin = () => {
+  if (timer) return;
+  start = Date.now();
+  timer = setInterval(() => {
+    const p = Math.min(100, (Date.now() - start) / 12);
+    finger.style.setProperty("--p", p + "%");
+    if (p === 100) {
+      stop();
+      $("stage").classList.add("open");
+      finger.disabled = true;
+      setTimeout(() => $("villa").scrollIntoView(), 1800);
+    }
+  }, 30);
+};
+finger.onpointerdown = begin;
+finger.onpointerup = finger.onpointerleave = finger.onpointercancel = stop;
+finger.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); begin(); } };
+finger.onkeyup = stop;
+finger.oncontextmenu = (e) => e.preventDefault();
+
 $("order").onclick = () => {
-  const picked = [...document.querySelectorAll("#list input:checked")].map((i) => i.value);
-  if (!picked.length) return alert("اختار جهاز واحد على الأقل");
-  location.href = wa(`عايز: ${picked.join("، ")}\nالمنطقة: ${$("area").value}`);
+  if (!picked.size) return alert(t("empty"));
+  const list = [...picked.values()].map((n) => "- " + n[L]).join("\n");
+  location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`${t("order_intro")}\n${list}\n${$("area").value}`)}`;
 };
 
+// الشات
 const history = [];
 const add = (text, me) => {
   const el = document.createElement("div");
   el.className = me ? "msg me" : "msg";
+  el.dir = "auto";
   el.textContent = text;
   $("log").append(el);
-  el.scrollIntoView();
+  el.scrollIntoView({ block: "nearest" });
   return el;
 };
-add(`أهلاً بيك في ${site.name}، تحب تعرف إيه؟`);
-$("open").onclick = () => { $("chat").hidden = !$("chat").hidden; };
+$("open").onclick = () => {
+  $("chat").hidden = !$("chat").hidden;
+  if (!$("log").childElementCount) add(t("hello"));
+};
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector("button");
@@ -92,7 +210,7 @@ $("form").onsubmit = async (e) => {
     history.push({ role: "assistant", content: reply });
   } catch {
     history.pop();
-    bubble.textContent = `حصلت مشكلة، كلّمنا واتساب: +${site.whatsapp}`;
+    bubble.textContent = `${t("error")}: +${whatsapp}`;
   }
   button.disabled = false;
 };
